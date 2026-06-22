@@ -1,0 +1,37 @@
+<div class="container mt-4">
+  <h2>Agenda de Contatos</h2>
+
+  <form [formGroup]="form" (ngSubmit)="adicionar()">
+    <input class="form-control mb-2" placeholder="Nome" formControlName="nome">
+    <input class="form-control mb-2" placeholder="Telefone" formControlName="telefone">
+    <input class="form-control mb-2" placeholder="Email" formControlName="email">
+    <input class="form-control mb-2" type="date" formControlName="aniversario">
+
+    <select class="form-control mb-2" formControlName="tipo">
+      <option *ngFor="let tipo of tipos" [value]="tipo">{{tipo}}</option>
+    </select>
+
+    <button class="btn btn-primary" type="submit">Adicionar</button>
+  </form>
+
+  <table class="table table-striped mt-4" *ngIf="contatos.length">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Telefone</th>
+        <th>Email</th>
+        <th>Aniversário</th>
+        <th>Tipo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of contatos">
+        <td>{{c.getNome()}}</td>
+        <td>{{c.getTelefone()}}</td>
+        <td>{{c.getEmail()}}</td>
+        <td>{{c.getAniversario()}}</td>
+        <td>{{c.getTipo()}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
