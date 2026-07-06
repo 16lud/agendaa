@@ -13,7 +13,7 @@
             "outputPath": "dist/agenda",
             "index": "src/index.html",
             "main": "src/main.ts",
-            "polyfills": [],
+            "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.json",
             "assets": [],
             "styles": ["src/styles.css"],
